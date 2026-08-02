@@ -1,0 +1,7 @@
+{
+  "apiKey": "",
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-v4-flash",
+  "temperature": 0.4,
+  "stream": true
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识的栖息地 · Threaded Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>知识的栖息地</span><small>THREADED SEARCH</small></div>
+      <div class="top-actions"><span class="status-dot"></span><span>DeepSeek V4 Flash</span><button class="icon-btn" aria-label="设置">⚙</button></div>
+    </header>
+
+    <section class="workspace">
+      <section class="content">
+        <div class="eyebrow">探索 · 01</div>
+        <div class="top-mode-bar">
+          <div class="top-mode-copy">
+            <span class="top-mode-kicker">回答方式</span>
+            <span class="top-mode-hint">先选择回答的组织方式，再开始探索</span>
+          </div>
+          <div class="answer-mode-picker">
+            <button id="answer-mode-button" class="answer-mode-button" type="button" aria-haspopup="menu" aria-expanded="false">
+              <span id="answer-mode-label">知识点讲解与剖析</span>
+              <span class="answer-mode-chevron">⌄</span>
+            </button>
+            <div id="answer-mode-menu" class="answer-mode-menu" role="menu" hidden></div>
+          </div>
+        </div>
+        <h1>把一个问题，<em>追问到底。</em></h1>
+        <p class="intro">阅读回答时自由选中任意文字，即可把它作为新的问题，沿当前线索继续探索。</p>
+        <form id="search-form" class="search-box">
+          <textarea id="question" rows="1" placeholder="输入你想探索的问题…" autocomplete="off"></textarea>
+          <div class="search-toolbar">
+            <button class="send-btn" type="submit"><span>开始探索</span><span class="arrow">↗</span></button>
+          </div>
+        </form>
+        <div id="thread" class="thread"></div>
+      </section>
+
+      <aside class="map-panel">
+        <div class="map-head">
+          <div><span class="eyebrow">关系图谱</span><h2>探索路径</h2></div>
+          <div class="map-actions">
+            <span id="node-count" class="node-count">0 个节点</span>
+            <div class="history-actions" aria-label="节点操作">
+              <button id="undo-tree" class="map-action" type="button" title="撤销（Ctrl+Z）" disabled>↶ 撤销</button>
+              <button id="redo-tree" class="map-action" type="button" title="恢复（Ctrl+Y）" disabled>↷ 恢复</button>
+              <button id="clear-tree" class="map-action danger" type="button" disabled>清除</button>
+            </div>
+          </div>
+        </div>
+        <div id="tree" class="tree empty"><div class="empty-tree"><span>◌</span><p>你的问题树<br>会从这里开始生长</p></div></div>
+        <div class="legend"><span><i class="legend-root"></i>主问题</span><span><i class="legend-child"></i>延伸问题</span><span class="drag-hint">拖至右侧成为子节点 · 拖至下方并列</span></div>
+      </aside>
+    </section>
+    <footer><span>每一次点击，都是一条新的路径</span><span class="mono">/ v1.0 · LOCAL</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

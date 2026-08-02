@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+config/deepseek.json
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

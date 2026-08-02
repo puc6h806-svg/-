@@ -1,0 +1,13 @@
+{
+  "name": "threaded-searcher",
+  "version": "1.0.0",
+  "description": "A threaded AI search interface powered by DeepSeek.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}
