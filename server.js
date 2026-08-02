@@ -26,8 +26,8 @@ function loadDeepSeekConfig() {
 }
 
 const deepSeekConfig = loadDeepSeekConfig();
-const apiKey = process.env.DEEPSEEK_API_KEY || deepSeekConfig.apiKey;
-const apiBaseUrl = new URL(process.env.DEEPSEEK_API_URL || deepSeekConfig.baseUrl);
+const apiKey = String(deepSeekConfig.apiKey || process.env.DEEPSEEK_API_KEY || '').trim();
+const apiBaseUrl = new URL(deepSeekConfig.baseUrl || process.env.DEEPSEEK_API_URL || defaultDeepSeekConfig.baseUrl);
 
 // Add future response styles here and use the same id in the homepage picker.
 const ANSWER_MODES = {
